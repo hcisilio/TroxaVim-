@@ -1,10 +1,11 @@
 return {
-  "ahmedkhalf/project.nvim",
+  "DrKJeff16/project.nvim",
+  dependencies = { "nvim-telescope/telescope.nvim" },
   config = function()
-    require('telescope').load_extension('projects')
-    require("project_nvim").setup {
-      detection_methods = { "pattern", "lsp" },
-      patterns = { ".git", }
-    }
-  end
+    require("project").setup({
+      patterns = { ".git" },
+      lsp = { enabled = true },
+    })
+    pcall(require("telescope").load_extension, "projects")
+  end,
 }
